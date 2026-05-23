@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="stylesheet" th:href="@{bootstrap-5.0.2-dist/css/bootstrap.min.css}">
+    <script th:src="@{bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{css.css}">
+</head>
+<body>
+    <div><img th:src="@{/images/logo.png}" alt="" class="mx-auto d-block mb-3"></div>
+    <div>
+        <h1 class="text-center pb-3">
+            Product List
+        </h1>
+    </div>
+    <div>
+    <table class="table">
+            <tr class="entete">
+                <th>Code</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>quantity</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+            <tr th:each="product : ${MyProducts}">
+                <td th:text="${product.code}">Code</td>
+                <td th:text="${product.name}">Name</td>
+                <td th:text="${product.price}">Price</td>
+                <td th:text="${product.quantity}">quantity</td>
+                <td><img th:src="(${product.image}? @{|images/${product.image}|} : @{'images/no-image.png'})" width="50px" height="50px" alt=""></td>
+                <td>
+                   <div class="d-flex gap-2">
+                        <form th:action="@{|/products/${product.id}/edit|}" method="get"> <input type="submit"  class="btn btn-primary btn-sm" value="update"></form>
+                        <form th:action="@{|/products/${product.id}/delete|}" method="post"> <input type="submit" class="btn btn-danger btn-sm" value="delete"></form>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    <a th:href="@{/products/create}">add</a>
+    </div>
+    
+</body>
+</html>
